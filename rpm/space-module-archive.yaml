@@ -1,0 +1,21 @@
+Name: space-module-archive
+Summary: Space archive analysis module
+Version: 0.1
+Release: 1
+Group: System/Libraries
+License: BSD
+Sources:
+  - '%{name}-%{version}.tar.bz2'
+Configure: none
+Builder: make
+PkgBR:
+  - make
+  - gcc
+  - golang
+ExtraInstall: |
+  mkdir -p %{buildroot}%{_libdir}/space
+  install -p -m 755 sfos-work/libarchive.so %{buildroot}%{_libdir}/space/libarchive.so
+Files:
+  - '%{_libdir}/space/libarchive.so'
+Description: |
+  SEE module archive.

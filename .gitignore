@@ -1,2 +1,5 @@
 dist/
 _work/
+*.list
+rpms/
+*.so
